@@ -1,0 +1,15 @@
+INSERT INTO regions (id,name,slug) VALUES (1,'Sumatera','sumatera');
+INSERT INTO provinces (region_id,name) VALUES (1,'Aceh'),(1,'Sumatera Utara'),(1,'Sumatera Barat'),(1,'Riau'),(1,'Kepulauan Riau'),(1,'Jambi'),(1,'Sumatera Selatan'),(1,'Kepulauan Bangka Belitung'),(1,'Bengkulu'),(1,'Lampung');
+INSERT INTO regions (id,name,slug) VALUES (2,'Jawa','jawa');
+INSERT INTO provinces (region_id,name) VALUES (2,'DKI Jakarta'),(2,'Banten'),(2,'Jawa Barat'),(2,'Jawa Tengah'),(2,'DI Yogyakarta'),(2,'Jawa Timur');
+INSERT INTO regions (id,name,slug) VALUES (3,'Bali dan Nusa Tenggara','bali-dan-nusa-tenggara');
+INSERT INTO provinces (region_id,name) VALUES (3,'Bali'),(3,'Nusa Tenggara Barat'),(3,'Nusa Tenggara Timur');
+INSERT INTO regions (id,name,slug) VALUES (4,'Kalimantan','kalimantan');
+INSERT INTO provinces (region_id,name) VALUES (4,'Kalimantan Barat'),(4,'Kalimantan Tengah'),(4,'Kalimantan Selatan'),(4,'Kalimantan Timur'),(4,'Kalimantan Utara');
+INSERT INTO regions (id,name,slug) VALUES (5,'Sulawesi','sulawesi');
+INSERT INTO provinces (region_id,name) VALUES (5,'Sulawesi Utara'),(5,'Gorontalo'),(5,'Sulawesi Tengah'),(5,'Sulawesi Barat'),(5,'Sulawesi Selatan'),(5,'Sulawesi Tenggara');
+INSERT INTO regions (id,name,slug) VALUES (6,'Maluku','maluku');
+INSERT INTO provinces (region_id,name) VALUES (6,'Maluku'),(6,'Maluku Utara');
+INSERT INTO regions (id,name,slug) VALUES (7,'Papua','papua');
+INSERT INTO provinces (region_id,name) VALUES (7,'Papua'),(7,'Papua Barat'),(7,'Papua Selatan'),(7,'Papua Tengah'),(7,'Papua Pegunungan'),(7,'Papua Barat Daya');
+INSERT INTO categories (type,name,slug) VALUES ('house','Hunian','hunian'),('house','Balai dan upacara','balai-dan-upacara'),('house','Istana','istana'),('article','Arsitektur','arsitektur'),('article','Budaya','budaya');

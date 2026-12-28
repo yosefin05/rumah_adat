@@ -1,0 +1,103 @@
+CREATE TABLE users (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('user','editor','admin') NOT NULL DEFAULT 'user',
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  legacy_id INT UNSIGNED NULL UNIQUE,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE login_attempts (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  key_hash CHAR(64) NOT NULL,
+  attempted_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY (key_hash, attempted_at)
+) ENGINE=InnoDB;
+
+CREATE TABLE regions (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(80) NOT NULL UNIQUE,
+  slug VARCHAR(100) NOT NULL UNIQUE,
+  description TEXT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE provinces (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  region_id INT UNSIGNED NOT NULL,
+  name VARCHAR(100) NOT NULL UNIQUE,
+  FOREIGN KEY (region_id) REFERENCES regions(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE categories (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  type ENUM('house','article') NOT NULL,
+  name VARCHAR(80) NOT NULL,
+  slug VARCHAR(100) NOT NULL,
+  UNIQUE (type, slug)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE houses (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  province_id INT UNSIGNED NULL,
+  category_id INT UNSIGNED NULL,
+  title VARCHAR(160) NOT NULL,
+  slug VARCHAR(180) NOT NULL UNIQUE,
+  excerpt VARCHAR(400) NOT NULL DEFAULT '',
+  body TEXT NULL,
+  history TEXT NULL,
+  architecture TEXT NULL,
+  materials TEXT NULL,
+  philosophy TEXT NULL,
+  extra TEXT NULL,
+  cover_image VARCHAR(255) NULL,
+  ticket_price INT UNSIGNED NULL,
+  featured TINYINT(1) NOT NULL DEFAULT 0,
+  status ENUM('draft','published','archived') NOT NULL DEFAULT 'draft',
+  legacy_id INT UNSIGNED NULL UNIQUE,
+  published_at DATETIME NULL,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY (status, published_at),
+  FOREIGN KEY (province_id) REFERENCES provinces(id),
+  FOREIGN KEY (category_id) REFERENCES categories(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE house_images (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  house_id INT UNSIGNED NOT NULL,
+  path VARCHAR(255) NOT NULL,
+  caption VARCHAR(200) NOT NULL DEFAULT '',
+  FOREIGN KEY (house_id) REFERENCES houses(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE articles (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  category_id INT UNSIGNED NULL,
+  title VARCHAR(160) NOT NULL,
+  slug VARCHAR(180) NOT NULL UNIQUE,
+  excerpt VARCHAR(400) NOT NULL DEFAULT '',
+  body TEXT NULL,
+  cover_image VARCHAR(255) NULL,
+  status ENUM('draft','published','archived') NOT NULL DEFAULT 'draft',
+  published_at DATETIME NULL,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY (status, published_at),
+  FOREIGN KEY (category_id) REFERENCES categories(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE orders (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  code VARCHAR(30) NOT NULL UNIQUE,
+  user_id INT UNSIGNED NOT NULL,
+  house_id INT UNSIGNED NOT NULL,
+  quantity SMALLINT UNSIGNED NOT NULL,
+  unit_price INT UNSIGNED NOT NULL,
+  total_price INT UNSIGNED NOT NULL,
+  visit_date DATE NULL,
+  status ENUM('dipesan','dikonfirmasi','dibatalkan') NOT NULL DEFAULT 'dipesan',
+  legacy_id INT UNSIGNED NULL UNIQUE,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id),
+  FOREIGN KEY (house_id) REFERENCES houses(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
